@@ -153,6 +153,7 @@ This status code is returned when request contains invalid or missing data.
 
 ## Related Documentation
 - [Getting Started](getting-started.md)
+- [Authentication](docs/authentication.md)
 - [API Reference](api-reference.md)
-- [OpenAPI Specification](../openapi.yml)
 - [README](../README.md)
+- [OpenAPI Specification](../openapi.yml)

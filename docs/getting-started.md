@@ -105,9 +105,6 @@ After successfully making your first API request,
 explore the following resources to learn more about
 the API and integrate it into your application:
 
-- [API Overview](overview.md): Learn about the API
-  capabilities and supported operations.
-
 - [API Reference](api-reference.md): Explore the
   available endpoints, parameters, request bodies,
   responses, and error codes.
