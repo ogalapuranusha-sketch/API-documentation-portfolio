@@ -21,7 +21,7 @@ To obtain a valid bearer token, contact the API administrator.
 
 Include the following header in every API request: 
 ```http
-"Authorization": "Bearer <token>"
+Authorization: Bearer <token>
 ```
 
 > **Note**: `https://api.example.com` is an illustrative base URL and must be replaced with the actual API base URL.

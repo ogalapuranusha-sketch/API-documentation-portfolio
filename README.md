@@ -1,4 +1,7 @@
 # Employee Management API Documentation
+This is a sample API documentation portfolio project demonstrating software technical writing, API specification analysis, OpenAPI documentation, and developer-focused documentation.
+
+The API and request examples are illustrative and are intended for documentation demonstration purposes.
 
 ## Overview
  The Employee Management API allows client applications to retrieve, search, create, update and delete employee records.
@@ -28,8 +31,10 @@ To start using the Employee Management API:
 For detailed setup instructions and example requests, see the [Getting Started Guide](docs/getting-started.md).
 
 ## Documentation Contents 
-- [API Overview](docs/overview.md)
+
 - [Getting Started](docs/getting-started.md)
+- [Authentication](docs/authentication.md)
 - [API Reference](docs/api-reference.md)
-- [Specification Review Report](docs/specification-review.md)
+- [Error Handling](docs/errors.md)
 - [OpenAPI Specification](openapi.yml)
+
