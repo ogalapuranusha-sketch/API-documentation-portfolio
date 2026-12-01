@@ -77,15 +77,17 @@ If the bearer token is missing or invalid, the API returns a `401 Unauthorized` 
 ```
 Ensure that the request includes a valid bearer token in the `Authorization` header before resubmitting the request.
 
+
 ## Security Best Practices
-Follow these recommendations to protect your authentication credentials and prevent unauthorized access:
+
+Follow these security practices when using bearer tokens:
+
 - Always use HTTPS when sending API requests.
-- Store bearer tokens securely using environment variables or secret management tools.
-- Do not hardcode bearer tokens in application source code.
-- Never commit authentication credentials to version control repositories.
-- Include bearer tokens in the `Authorization` header rather than in request URLs.
-- Avoid exposing bearer tokens in application logs, screenshots, or shared documentation.
-- If a bearer token is compromised, contact the API administrator to request its revocation and replacement.
+- Never share access tokens with unauthorized users.
+- Do not expose access tokens in source code, logs, or public repositories.
+- Store access tokens securely using environment variables or a secrets manager.
+- If an access token is compromised, contact the API administrator to revoke and replace it.
+
 
 
 ## Related Documentation
