@@ -489,12 +489,3 @@ A successful request returns HTTP status code `204 No Content`. The employee rec
 For more information, see [Error Handling](errors.md).
 
 
-
-
-
-
-
-
-
-
-

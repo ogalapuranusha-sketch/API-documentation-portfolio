@@ -36,5 +36,5 @@ For detailed setup instructions and example requests, see the [Getting Started G
 - [Authentication](docs/authentication.md)
 - [API Reference](docs/api-reference.md)
 - [Error Handling](docs/errors.md)
-- [OpenAPI Specification](openapi.yml)
+- [OpenAPI Specification](docs/openapi.yml)
 

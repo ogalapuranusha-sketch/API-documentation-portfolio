@@ -1,0 +1,51 @@
+site_name: Employee Management API Documentation
+site_description: Developer documentation for the Employee Management API Documentation
+site_author: Documentation Team
+
+theme:
+  name: material
+  palette:
+    - scheme: default
+      primary: teal
+      accent: indigo
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+
+    - scheme: slate
+      primary: teal
+      accent: indigo
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - search.suggest
+    - search.highlight
+    - search.share
+    - content.code.copy
+
+plugins:
+  - search
+
+markdown_extensions:
+  - pymdownx.highlight
+  - pymdownx.superfences
+  - pymdownx.inlinehilite
+  - admonition
+  - pymdownx.details
+
+nav:
+  - Home: index.md
+  - Getting Started: getting-started.md
+  - Authentication: authentication.md
+  - API Reference: api-reference.md
+  - Error Handling: errors.md
+
+site_url: https://ogalapuranusha-sketch.github.io/API-documentation-portfolio/
+repo_url: https://github.com/ogalapuranusha-sketch/API-documentation-portfolio
+repo_name: GitHub
+ 

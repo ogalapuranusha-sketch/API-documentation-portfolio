@@ -71,7 +71,9 @@ This status code is returned when request contains invalid or missing data.
 } 
 ```
 **Resolution**: Ensure that the request includes a valid bearer token in the `Authorization` header.
-> **Note**: Refer to the Getting Started guide for authentication instructions.
+
+!!! Note  
+        Refer to the Getting Started guide for authentication instructions.
 
 ### 404 Not Found
 **Possible cause**: This status code is returned when the requested employee record does not exist.
@@ -152,8 +154,8 @@ This status code is returned when request contains invalid or missing data.
 |500|Retry cautiously after verifying the operation outcome where applicable.|
 
 ## Related Documentation
+- [Home](index.md)
 - [Getting Started](getting-started.md)
-- [Authentication](docs/authentication.md)
+- [Authentication](authentication.md)
 - [API Reference](api-reference.md)
-- [README](../README.md)
-- [OpenAPI Specification](../openapi.yml)
+- [OpenAPI Specification](openapi.yml)
