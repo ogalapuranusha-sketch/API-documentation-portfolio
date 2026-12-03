@@ -13,13 +13,15 @@ Make sure you have the following:
 
 ## Base URL
 All API requests must use the following illustrative base URL: `https://api.example.com`
-Append the endpoint path to the base URL to construct the complete request URL.
-> Example:   
-- **Base URL**: `https://api.example.com`    
-- **Endpoint path**: `/api/v2/employees/1058`   
-- **Complete request URL**: `https://api.example.com/api/v2/employees/1058`
+Append the endpoint path to the base URL to construct the complete request URL.  
 
-> **Note**: The base URL is illustrative and does not represent a live API server. 
+!!! Example     
+        - **Base URL**: `https://api.example.com`    
+        - **Endpoint path**: `/api/v2/employees/1058`   
+        - **Complete request URL**: `https://api.example.com/api/v2/employees/1058`
+
+!!! Note  
+        The base URL is illustrative and does not represent a live API server. 
 
 
 ## Authentication
@@ -31,7 +33,8 @@ Include the Bearer token in the `Authorization` header as follows:
 |`Authorization`|`Bearer <token>`|Yes|  
 Replace `<token>` with a valid access token.
 
-> Note: Developers must not expose bearer tokens in publicly accessible repositories or client-side source code.
+!!! Note  
+        Developers must not expose bearer tokens in publicly accessible repositories or client-side source code.
 
 ## Make your first API request
 
@@ -109,5 +112,5 @@ the API and integrate it into your application:
   available endpoints, parameters, request bodies,
   responses, and error codes.
 
-- [OpenAPI Specification](../openapi.yml): Explore
+- [OpenAPI Specification](openapi.yml): Explore
   the machine-readable API contract.

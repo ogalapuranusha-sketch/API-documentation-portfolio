@@ -24,7 +24,8 @@ Include the following header in every API request:
 Authorization: Bearer <token>
 ```
 
-> **Note**: `https://api.example.com` is an illustrative base URL and must be replaced with the actual API base URL.
+!!! Note  
+        `https://api.example.com` is an illustrative base URL and must be replaced with the actual API base URL.
 
 ### Using cURL
 Include the `Authorization` header in the cURL command to authenticate  API requests:
@@ -46,13 +47,16 @@ If authentication succeeds, the employee exists, and the request satisfies all o
 4. Open the **Authorization** tab.
 5. Select **Bearer Token** from the **Auth Type** dropdown.
 6. Enter your valid bearer token in the **Token** field.
-    > **Note**: Enter only the token value in the Token field, without the `Bearer` prefix.
+
+    !!! Note  
+        Enter only the token value in the Token field, without the `Bearer` prefix.
+
 7. In the **Headers** tab, add `Accept: application/json`.
 8. Click **Send**.
 
 Postman automatically includes the following header in the request:
 ```http
- "Authorization": "Bearer <token>"
+ Authorization: Bearer <token>
 ```
 **Expected result**: If the request is valid and the employee exists, the API returns 200 OK with the requested employee details in JSON format.
 
@@ -91,8 +95,9 @@ Follow these security practices when using bearer tokens:
 
 
 ## Related Documentation
+- [Home](index.md)
 - [Getting Started](getting-started.md)
 - [API Reference](api-reference.md)
 - [Error Handling](errors.md)
-- [OpenAPI Specification](../openapi.yml)
-- [README](../README.md)
+- [OpenAPI Specification](openapi.yml)
+
