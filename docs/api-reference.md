@@ -117,6 +117,7 @@ GET /api/v2/employees
 |`sortOrder`|string|No|Allowed values: `asc`, `desc`. Default: `asc`| Sort direction.|
 
 #### Request example
+
 ```bash
 curl -sS -X GET "https://api.example.com/api/v2/employees?department=Engineering&status=active&page=1&pageSize=2&sortBy=employeeId&sortOrder=asc" \
 -w "\nHTTP Status: %{http_code}\n" \
