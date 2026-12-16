@@ -96,7 +96,7 @@ Example response:
 ## Common errors
 The following table describes common errors you may encounter when making your first API request and how to resolve them.
 
-|**HTTP status Code**|**Possible cause**|**Resolution**|
+|**HTTP status code**|**Possible cause**|**Resolution**|
 |---|----|----|
 |`400 Bad Request`| Employee ID is not a positive integer.| Replace the employee ID with a positive integer and resend the request.|
 |`401 Unauthorized`| Access token is missing, invalid, or expired.|Provide a valid access token in the `Authorization` header and resend the request.|
