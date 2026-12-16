@@ -909,7 +909,8 @@
 <li>The ID of an existing employee.  </li>
 </ul>
 <h2 id="base-url">Base URL</h2>
-<p>All API requests must use the following illustrative base URL: <code>https://api.example.com</code>
+<p>All API requests must use the following illustrative base URL:<br />
+<code>https://api.example.com</code><br />
 Append the endpoint path to the base URL to construct the complete request URL.  </p>
 <div class="admonition example">
 <p class="admonition-title">Example</p>
@@ -924,7 +925,7 @@ Append the endpoint path to the base URL to construct the complete request URL. 
 </code></pre></div>
 </div>
 <h2 id="authentication">Authentication</h2>
-<p>The API uses Bearer token authentication for all API requests. If the access token is missing, expired or invalid, the API returns a <code>401 Unauthorized</code> error response.<br />
+<p>The API uses bearer token authentication for all API requests. If the access token is missing, expired or invalid, the API returns a <code>401 Unauthorized</code> error response.<br />
 Include the Bearer token in the <code>Authorization</code> header as follows:</p>
 <table>
 <thead>
@@ -940,13 +941,9 @@ Include the Bearer token in the <code>Authorization</code> header as follows:</p
 <td><code>Bearer &lt;token&gt;</code></td>
 <td>Yes</td>
 </tr>
-<tr>
-<td>Replace <code>&lt;token&gt;</code> with a valid access token.</td>
-<td></td>
-<td></td>
-</tr>
 </tbody>
 </table>
+<p>Replace <code>&lt;token&gt;</code> with a valid access token.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <div class="highlight"><pre><span></span><code>Developers must not expose bearer tokens in publicly accessible repositories or client-side source code.
@@ -995,7 +992,7 @@ Ensure that both are installed and cURL is available.</p>
 <li>Enter your valid access token in the <strong>Token</strong> field.</li>
 <li>In the <strong>Headers</strong> tab, optionally configure the <code>Accept</code> header by setting the <strong>Key</strong> to <code>Accept</code> and the <strong>Value</strong> to <code>application/json</code>.</li>
 <li>No request body is required for this endpoint. </li>
-<li>Click <strong>Send</strong> to send the request.</li>
+<li>Click <strong>Send</strong>.</li>
 </ol>
 <h4 id="expected-result_1">Expected result</h4>
 <p>Postman displays the HTTP status code <code>200 OK</code>, indicating a successful request. Verify that the response body contains the requested employee details in JSON format.</p>
