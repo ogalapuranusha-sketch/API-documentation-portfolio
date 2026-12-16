@@ -3,7 +3,7 @@
 ## Overview
 This guide describes the error responses returned by the Employee Management API and explains how to interpret HTTP error status codes, identify their causes, and resolve failed requests.
 
-## Error Response Structure
+## Error response structure
 All documented error responses are returned in JSON format and contain two required string fields.  
 ```json
 {  
@@ -13,13 +13,13 @@ All documented error responses are returned in JSON format and contain two requi
 }
 ```
 
-## Error Response Fields
+## Error response fields
 |Response fields|Type|Required|Description|
 |----|----|---|---|
 |`error`|string|Yes|Brief description of the error.|
 |`message`|string|Yes|Additional details about the cause of the error.|
 
-## HTTP Error Status Codes
+## HTTP error status codes
 |Status Code| Description|
 |---|----|
 |400 Bad Request| The request contains missing or invalid data.|
@@ -29,7 +29,7 @@ All documented error responses are returned in JSON format and contain two requi
 |422 Unprocessable Content| The request contains semantically invalid data.|
 |500 Internal Server Error| An unexpected server error occurred.|
 
-## Error Details
+## Error details
 
 ### 400 Bad Request
 This status code is returned when the request contains invalid or missing data.  
@@ -132,7 +132,7 @@ This status code is returned when the request contains invalid or missing data.
 ```
 **Resolution**: Retry the request. Before retrying a request that creates, updates, or deletes employee data, verify whether the original operation succeeded. If the error persists, contact the API administrator.
 
-## Endpoint-Specific Error Codes
+## Endpoint-specific error codes
 
 |Status code|Retrieve|Search|Create|Update|Delete|
 |---|---|---|---|---|--|
@@ -143,7 +143,7 @@ This status code is returned when the request contains invalid or missing data.
 |422|No|No|Yes|Yes|No|
 |500|Yes|Yes|Yes|Yes|Yes|
 
-## Retry Guidelines
+## Retry guidelines
 |Status Code| Recommended action|
 |---|---|
 |400| Correct the request before retrying.
@@ -153,7 +153,7 @@ This status code is returned when the request contains invalid or missing data.
 |422|Correct the semantically invalid data before retrying.|
 |500|Retry cautiously after verifying the operation outcome where applicable.|
 
-## Related Documentation
+## Related documentation
 - [Home](index.md)
 - [Getting Started](getting-started.md)
 - [Authentication](authentication.md)
