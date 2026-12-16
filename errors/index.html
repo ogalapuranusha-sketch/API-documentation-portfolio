@@ -563,10 +563,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#error-response-field" class="md-nav__link">
+  <a href="#error-response-fields" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Error Response Field
+        Error Response Fields
       
     </span>
   </a>
@@ -824,10 +824,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#error-response-field" class="md-nav__link">
+  <a href="#error-response-fields" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Error Response Field
+        Error Response Fields
       
     </span>
   </a>
@@ -1059,7 +1059,7 @@
 
 <span class="p">}</span>
 </code></pre></div></p>
-<h2 id="error-response-field">Error Response Field</h2>
+<h2 id="error-response-fields">Error Response Fields</h2>
 <table>
 <thead>
 <tr>
@@ -1121,7 +1121,7 @@
 </table>
 <h2 id="error-details">Error Details</h2>
 <h3 id="400-bad-request">400 Bad Request</h3>
-<p>This status code is returned when request contains invalid or missing data.  </p>
+<p>This status code is returned when the request contains invalid or missing data.  </p>
 <table>
 <thead>
 <tr>
@@ -1210,7 +1210,7 @@
 <span class="w">    </span><span class="nt">"message"</span><span class="p">:</span><span class="w"> </span><span class="s2">"The supplied non-null managerId does not identify an existing employee."</span>
 <span class="p">}</span>
 </code></pre></div>
-<strong>Resolution</strong>: Ensure that <code>managerId</code> identifies an existing employee. If a manager assignment is not required, omit <code>managerId</code> when creating an employee or set it to <code>null</code> when clearing an existing manager assignment through <code>PATCH.</code></p>
+<strong>Resolution</strong>: Ensure that <code>managerId</code> identifies an existing employee. If a manager assignment is not required, omit <code>managerId</code> when creating an employee or set it to <code>null</code> when clearing an existing manager assignment through <code>PATCH</code>.</p>
 <h3 id="500-internal-server-error">500 Internal Server Error</h3>
 <p><strong>Possible cause</strong>: This status code is returned when an unexpected server error occurred while processing the request.
 <strong>Example JSON</strong>:
