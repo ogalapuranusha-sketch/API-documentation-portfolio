@@ -5,6 +5,7 @@ The Employee Management API enables developers to retrieve, search, create, upda
 
 ## Before you begin
 Make sure you have the following:    
+
 - An API client, such as Postman or cURL.  
 - Access to the API base URL.  
 - A valid bearer token provided by the API administrator.  

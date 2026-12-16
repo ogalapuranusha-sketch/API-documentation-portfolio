@@ -8,6 +8,7 @@ The Employee Management API uses HTTP bearer authentication. All API requests mu
 
 ## Before You Begin
 Make sure you have the following:
+
 - An API client, such as Postman or cURL.
 - Network access to the API environment. 
 - Access to the API base URL.
