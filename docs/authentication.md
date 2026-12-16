@@ -3,10 +3,10 @@
 ## Overview
 This guide explains how to authenticate requests to the Employee Management API using bearer tokens, resolve authentication errors, and securely manage authentication credentials.
 
-## Authentication Method
+## Authentication method
 The Employee Management API uses HTTP bearer authentication. All API requests must include a valid bearer token in the `Authorization` header.
 
-## Before You Begin
+## Before you begin
 
 Make sure you have the following:  
 
@@ -14,12 +14,12 @@ Make sure you have the following:
 - Network access to the API environment. 
 - Access to the API base URL.
 
-## Obtain a Bearer Token
+## Obtain a bearer token
 To obtain a valid bearer token, contact the API administrator.
 
-## Authenticate API Requests
+## Authenticate API requests
 
-### Authorization Header
+### Authorization header
 
 Include the following header in every API request: 
 ```http
@@ -42,7 +42,7 @@ Replace `<token>` with your valid bearer token.
 
 If authentication succeeds, the employee exists, and the request satisfies all other validation requirements, the API returns `200 OK` with the requested employee details in JSON format.
 
-### Using Postman
+### Using postman
 
 1. Create a new HTTP request in Postman.
 2. Select the `GET` method.
@@ -61,9 +61,9 @@ Postman automatically includes the following header in the request:
 ```http
  Authorization: Bearer <token>
 ```
-**Expected result**: If the request is valid and the employee exists, the API returns 200 OK with the requested employee details in JSON format.
+**Expected result**: If the request is valid and the employee exists, the API returns `200 OK` with the requested employee details in JSON format.
 
-## Protected Endpoints
+## Protected endpoints
 All five documented API operations require bearer authentication.
 
  | Operation| HTTP method| Endpoint|
@@ -74,8 +74,8 @@ All five documented API operations require bearer authentication.
  |Update | `PATCH` |`/api/v2/employees/{employeeId}`|
  |Delete | `DELETE` |`/api/v2/employees/{employeeId}` |
 
-## Authentication Errors
-If the bearer token is missing or invalid, the API returns a `401 Unauthorized` error response. 
+## Authentication errors
+If the bearer token is missing, invalid or expired, the API returns a `401 Unauthorized` error response. 
 ```json
 {
   "error": "Access token error.",
@@ -85,7 +85,7 @@ If the bearer token is missing or invalid, the API returns a `401 Unauthorized` 
 Ensure that the request includes a valid bearer token in the `Authorization` header before resubmitting the request.
 
 
-## Security Best Practices
+## Security best practices
 
 Follow these security practices when using bearer tokens:
 
@@ -97,7 +97,7 @@ Follow these security practices when using bearer tokens:
 
 
 
-## Related Documentation
+## Related documentation
 - [Home](index.md)
 - [Getting Started](getting-started.md)
 - [API Reference](api-reference.md)

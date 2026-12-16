@@ -13,7 +13,8 @@ Make sure you have the following:
 - The ID of an existing employee.  
 
 ## Base URL
-All API requests must use the following illustrative base URL: `https://api.example.com`
+All API requests must use the following illustrative base URL:  
+`https://api.example.com`  
 Append the endpoint path to the base URL to construct the complete request URL.  
 
 !!! Example     
@@ -26,12 +27,13 @@ Append the endpoint path to the base URL to construct the complete request URL.
 
 
 ## Authentication
-The API uses Bearer token authentication for all API requests. If the access token is missing, expired or invalid, the API returns a `401 Unauthorized` error response.  
+The API uses bearer token authentication for all API requests. If the access token is missing, expired or invalid, the API returns a `401 Unauthorized` error response.  
 Include the Bearer token in the `Authorization` header as follows:
 
 |Header|Value|Required|
 |----|----|---|
 |`Authorization`|`Bearer <token>`|Yes|  
+
 Replace `<token>` with a valid access token.
 
 !!! Note  
@@ -75,7 +77,7 @@ The terminal displays `HTTP Status: 200`, indicating a successful request. Verif
 7. Enter your valid access token in the **Token** field.
 8. In the **Headers** tab, optionally configure the `Accept` header by setting the **Key** to `Accept` and the **Value** to `application/json`.
 9. No request body is required for this endpoint. 
-10. Click **Send** to send the request.
+10. Click **Send**.
 
 #### Expected result
 Postman displays the HTTP status code `200 OK`, indicating a successful request. Verify that the response body contains the requested employee details in JSON format.

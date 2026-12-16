@@ -36,20 +36,20 @@ For authentication error details, see [Error Handling](errors.md).
 |[Delete Employee](#delete-employee)|DELETE|`/api/v2/employees/{employeeId}`|
 
 
-### Retrieve Employee by ID
+### Retrieve employee by ID
 
-#### HTTP Method and Endpoint Path
+#### HTTP method and endpoint path
 This endpoint uses the `GET` HTTP method to retrieve details of a specific employee using their unique employee ID.  
 ```http  
 GET /api/v2/employees/{employeeId}
 ```
 
-#### Path Parameters
+#### Path parameters
 |Parameter|Type|Required|Constraints|Description|
 |----|----|---|----|----|
 |`employeeId`|integer|Yes|Minimum: 1|Unique identifier of the employee to retrieve.|
 
-#### Request Example
+#### Request example
 ```bash
 curl -sS -X GET "https://api.example.com/api/v2/employees/1058" \
 -w "\nHTTP Status: %{http_code}\n" \
@@ -61,7 +61,7 @@ curl -sS -X GET "https://api.example.com/api/v2/employees/1058" \
 - Replace `1058` with a valid employee ID.
 - Replace `<token>` with a valid bearer token.
 
-#### Successful Response
+#### Successful response
 A successful request returns the HTTP status code `200 OK`.  
 The response body contains the requested employee details in JSON format. 
 Example response:
@@ -76,58 +76,59 @@ Example response:
 }
 ```
 
-#### Response Fields
+#### Response fields
 
 |Field|Type|Description|
 |---|---|----|
 |`employeeId`| integer| Unique employee ID. Must be a positive integer.|
 |`firstName`|string| First name of the employee.|
 |`lastName`| string| Last name of the employee.|
-|`email`|string| Email address of the employee.|
-|`department`|string| Department to which the employee belongs.|
+|`email`|string| Email address of the employee in valid email format.|
+|`department`|string| Department to which the employee belongs. Allowed values: `Engineering`, `HR`, `Finance`, `Marketing`.|
 |`status`|string|Current status of the employee. Allowed values: `active`, `inactive`.|
 
-#### Error Responses
+#### Error responses
 |HTTP Status| Error|Cause|Resolution|
 |---|---|---|---|
-|`400`|Bad Request|The employee ID is invalid| Provide a valid employee ID that is a positive integer.|
+|`400`|Bad Request|The employee ID is invalid.| Provide a valid employee ID that is a positive integer.|
 |`401`|Unauthorized|The bearer token is missing or invalid.|Provide a valid bearer token in the `Authorization` header.|
 |`404`| Not Found| The requested employee does not exist in the system.| Provide the ID of an existing employee.| 
 |`500`|Internal Server Error| An unexpected internal server error occurred while processing the request.| Retry the request later. If the error persists, contact the API administrator.|
 
 For more information, see [Error Handling](errors.md).
 
-### Search Employees
+### Search employees
 
-#### HTTP Method and Endpoint Path
+#### HTTP method and endpoint path
 Retrieves a paginated list of employees with optional filtering,
 searching and sorting.
 ```http  
 GET /api/v2/employees
 ```
-#### Query Parameters
+#### Query parameters
 |Parameter|Type|Required|Constraints|Description|
 |---|---|---|---|---|
 |`department`|string|No|Allowed values: `Engineering`, `HR`, `Finance`, `Marketing`|Filter by department.|
 |`status`|string|No|Allowed values: `active`, `inactive`| Filter by employee status.|
-|`search`|string|No|MinLength: 2, MaxLength: 100|Case-insensitive partial search across first name, last name, and email.|
-|`page`|integer|No|Minimum: 1; Default: 1|Page number|
+|`search`|string|No|Minimum Length: 2, Maximum Length: 100|Case-insensitive partial search across first name, last name, and email.|
+|`page`|integer|No|Minimum: 1; Default: 1|Page number.|
 |`pageSize`|integer|No| Minimum: 1, Maximum: 100; Default: 20|Number of employees per page.|
 |`sortBy`|string|No|Allowed values: `employeeId`, `firstName`, `lastName`, `department`. Default: `employeeId` |Field used for sorting.|
 |`sortOrder`|string|No|Allowed values: `asc`, `desc`. Default: `asc`| Sort direction.|
 
-#### Request Example
+#### Request example
 ```bash
 curl -sS -X GET "https://api.example.com/api/v2/employees?department=Engineering&status=active&page=1&pageSize=2&sortBy=employeeId&sortOrder=asc" \
 -w "\nHTTP Status: %{http_code}\n" \
 -H "Authorization: Bearer <token>" \
 -H "Accept: application/json"
 ```
+
 - Replace `https://api.example.com` with the actual API base URL.
 - Modify or omit the optional query parameters as needed.
 - Replace `<token>` with a valid bearer token.
 
-#### Filtering and Sorting Behavior
+#### Filtering and sorting behavior
 
 - If no filters are provided, employees from all departments
   and statuses are returned.
@@ -137,8 +138,8 @@ curl -sS -X GET "https://api.example.com/api/v2/employees?department=Engineering
   the results are sorted by `employeeId` in ascending order
   as a secondary sorting criterion.
 
-#### Successful Response
-A successful request returns the HTTP status code 200 OK. The response body contains a list of matching employees and pagination metadata.
+#### Successful response
+A successful request returns the HTTP status code `200 OK`. The response body contains a list of matching employees and pagination metadata.
 ```json
 {
     "employees": [
@@ -170,8 +171,7 @@ A successful request returns the HTTP status code 200 OK. The response body cont
 }
 ```
 **Example: No matching employees**  
-If no employees match the search criteria, the API returns
-`200 OK` with an empty `employees` array and sets
+If no employees match the search criteria, the API returns `200 OK` with an empty `employees` array and sets
 `totalItems` and `totalPages` to `0`.
 ```json
 {
@@ -189,25 +189,25 @@ If no employees match the search criteria, the API returns
 ```
 If the requested page exceeds the available pages, the API returns `200 OK` with an empty `employees` array instead of `404 Not Found`.
 
-#### Response Fields
+#### Response fields
 
-##### Top-Level Response Fields
+##### Top-level response fields
 |Field|Type|Description|
 |---|---|---|
 |`employees`|array of objects|List of employees matching the search criteria on the requested page.|
 |`pagination`|object| Pagination metadata for the search results.|
 
-##### Employee Object Fields
+##### Employee object fields
 |Field|Type|Description|
 |---|---|----|
-|`employeeId`| integer| Unique employee ID. Must be a positive integer|
+|`employeeId`| integer| Unique employee ID. Must be a positive integer.|
 |`firstName`|string| First name of the employee.|
 |`lastName`| string| Last name of the employee.|
-|`email`|string| Email address of the employee|
+|`email`|string| Email address of the employee.|
 |`department`|string| Department to which the employee belongs.|
 |`status`|string|Current status of the employee. Allowed values: `active`, `inactive`.|
 
-##### Pagination Object Fields
+##### Pagination object fields
 |Field|Type|Description|
 |---|---|---|
 |`page`|integer|Page number.|
@@ -217,7 +217,7 @@ If the requested page exceeds the available pages, the API returns `200 OK` with
 |`hasNextPage`|boolean|`true` if the next page exists.|
 |`hasPreviousPage`|boolean| `true` if the earlier page exists.|
 
-#### Error Responses
+#### Error responses
 |HTTP Status| Error|Cause|Resolution|
 |---|---|---|---|
 |`400`|Bad Request|Invalid query parameters.|Verify that the query parameter values satisfy the documented constraints and allowed values.|
@@ -226,9 +226,9 @@ If the requested page exceeds the available pages, the API returns `200 OK` with
 
 For more information, see [Error Handling](errors.md).
 
-### Create Employee
+### Create employee
 
-#### HTTP Method and Endpoint Path
+#### HTTP method and endpoint path
 Creates a new employee record in the system.
 
 ```http
@@ -241,7 +241,7 @@ POST /api/v2/employees
 |`Content-Type`|Yes|`application/json`|Specifies the request body format.|
 |`Accept`| No|`application/json`|Specifies the preferred response body format.|
 
-#### Request Body
+#### Request body
 The request body is required and must be provided in JSON
 format.
 
@@ -256,7 +256,7 @@ format.
     "managerId": 1050
 }
 ```
-#### Request Body Fields
+#### Request body fields
 
 |Field|Type|Required|Constraints|Description|
 |---|---|---|---|---|
@@ -268,7 +268,8 @@ format.
 |`phone`|string|No|-|Contact number of the employee.|
 |`managerId`|integer|No|Minimum: 1; must identify an existing employee.|Unique identifier of the employee's manager.|
 
-#### Request Example
+#### Request example
+
 ```bash
 curl -sS -X POST "https://api.example.com/api/v2/employees" \
 -w "\nHTTP Status: %{http_code}\n" \
@@ -285,11 +286,12 @@ curl -sS -X POST "https://api.example.com/api/v2/employees" \
     "managerId": 1050
    }'
 ```
- - Replace `https://api.example.com` with the actual API base URL.
+
+- Replace `https://api.example.com` with the actual API base URL.
 - Replace `<token>` with a valid bearer token.
 - Replace the sample request body values with the actual employee details.
 
-#### Successful Response
+#### Successful response
 A successful API request returns HTTP status code `201 Created`. The response body contains the newly created employee record details in JSON format.
 ```json
 {
@@ -301,7 +303,7 @@ A successful API request returns HTTP status code `201 Created`. The response bo
     "status": "active"
 }
 ```
-#### Response Fields
+#### Response fields
 |Field|Type|Description|
 |---|---|---|
 |`employeeId`|integer|Employee's unique identifier. Must be a positive integer.|
@@ -311,7 +313,7 @@ A successful API request returns HTTP status code `201 Created`. The response bo
 |`department`|string|Department to which the employee belongs. Allowed values: `Engineering`, `HR`, `Finance`, `Marketing`.|
 |`status`|string|Current status of the employee. Allowed values: `active`, `inactive`.|
 
-#### Error Responses
+#### Error responses
 |HTTP Status| Error|Cause|Resolution|
 |---|---|---|---|
 |`400`|Bad Request|Required fields are missing or the request contains invalid input. | Verify that all required fields are provided and that the request data satisfies the documented constraints and allowed values.|
@@ -322,37 +324,37 @@ A successful API request returns HTTP status code `201 Created`. The response bo
 
 For more information, see [Error Handling](errors.md).
 
-### Update Employee
+### Update employee
 
-#### HTTP Method and Endpoint Path
+#### HTTP method and endpoint path
 Partially updates an existing employee record. Only fields included in the request body are updated. Omitted fields remain unchanged.
 
 ```http
 PATCH /api/v2/employees/{employeeId}
 ```
-#### Path Parameters
+#### Path parameters
 |Parameter|Type|Required|Constraints|Description|
 |----|----|---|----|----|
 |`employeeId`|integer|Yes|Minimum: 1|Unique identifier of the employee. Must be a positive integer.|
 
-#### Request Headers
+#### Request headers
 |Header|Required|Value|Description|
 |---|---|---|---|
 |`Authorization`|Yes|`Bearer <token>`| Authenticates the API request.|
 |`Content-Type`|Yes|`application/json`|Specifies the request body format.|
 |`Accept`| No|`application/json`|Specifies the preferred response body format.|
 
-#### Request Body
+#### Request body
 The request body is required and must be provided in JSON
 format. It must contain at least one field to update.
 ```json
 {
     "department": "Finance",
     "phone": "+919876543210",
-    "managerId" : 1050
+    "managerId": 1050
 }
 ```
-#### Request Body Fields
+#### Request body fields
 
 |Field|Type|Required|Nullable|Constraints|Description|
 |---|---|---|---|---|----|
@@ -365,7 +367,7 @@ format. It must contain at least one field to update.
 |`phone`|string|No|Yes|-|Contact number of the employee.|
 |`managerId`|integer|No|Yes|If non-null, minimum: 1; must identify an existing employee.|Unique identifier of the employee's manager.|
 
-#### Update Behavior
+#### Update behavior
 
 - Set `phone` to `null` to clear the existing phone number.
 - Set `managerId` to `null` to remove the existing manager assignment.
@@ -381,7 +383,8 @@ the manager assignment:
 }
 ```
 
-#### Request Example
+#### Request example
+
 ```bash
 curl -sS -X PATCH "https://api.example.com/api/v2/employees/1058" \
 -w "\nHTTP Status: %{http_code}\n" \
@@ -394,13 +397,14 @@ curl -sS -X PATCH "https://api.example.com/api/v2/employees/1058" \
     "managerId": 1050
    }'
 ```
+
 - Replace `https://api.example.com` with the actual API base URL.
 - Replace `1058` with the ID of the employee to be updated.
 - Replace `<token>` with a valid bearer token.
 - Replace the sample request body values with the actual employee details.
 
 
-#### Successful Response
+#### Successful response
 A successful request returns HTTP status code `200 OK`. The response body contains the updated employee record in JSON format.
 
 ```json
@@ -413,7 +417,7 @@ A successful request returns HTTP status code `200 OK`. The response body contai
     "status": "active"
 }
 ```
-#### Response Fields
+#### Response fields
 |Field|Type|Description|
 |---|---|---|
 |`employeeId`|integer|Employee's unique identifier. Must be a positive integer.|
@@ -423,7 +427,7 @@ A successful request returns HTTP status code `200 OK`. The response body contai
 |`department`|string|Department to which the employee belongs. Allowed values: `Engineering`, `HR`, `Finance`, `Marketing`.|
 |`status`|string|Current status of the employee. Allowed values: `active`, `inactive`.|
 
-#### Error Responses
+#### Error responses
 |HTTP Status| Error|Cause|Resolution|
 |---|---|---|---|
 |`400`|Bad Request|The employee ID or request body is invalid.| Provide a valid employee ID as a positive integer and at least one field to update. Ensure that the request data satisfies the documented constraints.|
@@ -435,26 +439,26 @@ A successful request returns HTTP status code `200 OK`. The response body contai
 
 For more information, see [Error Handling](errors.md).
 
-### Delete Employee
+### Delete employee
 
-#### HTTP Method and Endpoint Path
+#### HTTP method and endpoint path
 Permanently deletes an existing employee record using its unique employee ID.
 
 ```http
 DELETE /api/v2/employees/{employeeId}
 ```
-#### Path Parameters
+#### Path parameters
 |Parameter|Type|Required|Constraints|Description|
 |----|----|---|----|----|
 |`employeeId`|integer|Yes|Minimum: 1|Unique identifier of the employee. Must be a positive integer.|
 
-#### Request Headers
+#### Request headers
 |Header|Required|Value|Description|
 |---|---|---|---|
 |`Authorization`|Yes|`Bearer <token>`| Authenticates the API request.|
 |`Accept`| No|`application/json`|Specifies the preferred response body format.|
 
-#### Deletion Behavior
+#### Deletion behavior
 
 - The DELETE operation permanently deletes both active and inactive employee records.
 - This operation does not require a request body.
@@ -463,21 +467,23 @@ DELETE /api/v2/employees/{employeeId}
 - Subsequent retrieval or deletion requests for the deleted employee return `404 Not Found`.
 
 
-#### Request Example
+#### Request example
+
 ```bash
 curl -sS -X DELETE "https://api.example.com/api/v2/employees/1058" \
 -w "\nHTTP Status: %{http_code}\n" \
 -H "Authorization: Bearer <token>" \
 -H "Accept: application/json"
-``` 
+```  
+
 - Replace `https://api.example.com` with the actual API base URL.
 - Replace `1058` with the ID of the employee to be deleted.
 - Replace `<token>` with a valid bearer token.
 
-#### Successful Response
+#### Successful response
 A successful request returns HTTP status code `204 No Content`. The employee record is deleted. No response body is returned.
 
-#### Error Responses
+#### Error responses
 |HTTP Status| Error|Cause|Resolution|
 |---|---|---|---|
 |`400`|Bad Request|The employee ID is invalid.| Provide a valid employee ID. Must be a positive integer.|

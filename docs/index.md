@@ -1,7 +1,7 @@
 # Employee Management API Documentation
 This is a sample API documentation portfolio project demonstrating software technical writing, API specification analysis, OpenAPI documentation, and developer-focused documentation.
 
-The API and request examples are illustrative and are intended for documentation demonstration purposes.
+The API and request examples are illustrative and are intended for demonstration purposes.
 
 ## Overview
  The Employee Management API allows client applications to retrieve, search, create, update and delete employee records.
@@ -18,14 +18,14 @@ The API and request examples are illustrative and are intended for documentation
  Current version: v2
 
 ## Authentication
- This API uses Bearer token authentication.
+ This API uses bearer token authentication.
 
 ## Quick Start
 
 To start using the Employee Management API:
 
 1. Obtain access to the API base URL.
-2. Obtain a valid Bearer token.
+2. Obtain a valid bearer token.
 3. Use Postman or cURL to send your first API request.
 
 For detailed setup instructions and example requests, see the [Getting Started Guide](getting-started.md).
