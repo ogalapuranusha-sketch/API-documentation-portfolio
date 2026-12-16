@@ -3,6 +3,9 @@ This is a sample API documentation portfolio project demonstrating software tech
 
 The API and request examples are illustrative and are intended for documentation demonstration purposes.
 
+> [!NOTE]
+> **Published documentation:** [Employee Management API Documentation](https://ogalapuranusha-sketch.github.io/API-documentation-portfolio/)
+
 ## Overview
  The Employee Management API allows client applications to retrieve, search, create, update and delete employee records.
 
