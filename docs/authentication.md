@@ -51,7 +51,7 @@ If authentication succeeds, the employee exists, and the request satisfies all o
     !!! Note  
         Enter only the token value in the Token field, without the `Bearer` prefix.
 
-7. In the **Headers** tab, add `Accept: application/json`.
+7. (Optional) In the **Headers** tab, add `Accept: application/json`.
 8. Click **Send**.
 
 Postman automatically includes the following header in the request:
