@@ -13,7 +13,7 @@ All documented error responses are returned in JSON format and contain two requi
 }
 ```
 
-## Error Response Field
+## Error Response Fields
 |Response fields|Type|Required|Description|
 |----|----|---|---|
 |`error`|string|Yes|Brief description of the error.|
@@ -32,7 +32,7 @@ All documented error responses are returned in JSON format and contain two requi
 ## Error Details
 
 ### 400 Bad Request
-This status code is returned when request contains invalid or missing data.  
+This status code is returned when the request contains invalid or missing data.  
 
 |Operation| Possible cause|  
 |---|---|
@@ -119,7 +119,7 @@ This status code is returned when request contains invalid or missing data.
     "message": "The supplied non-null managerId does not identify an existing employee."
 }
 ```
-**Resolution**: Ensure that `managerId` identifies an existing employee. If a manager assignment is not required, omit `managerId` when creating an employee or set it to `null` when clearing an existing manager assignment through `PATCH.`
+**Resolution**: Ensure that `managerId` identifies an existing employee. If a manager assignment is not required, omit `managerId` when creating an employee or set it to `null` when clearing an existing manager assignment through `PATCH`.
 
 ### 500 Internal Server Error
 **Possible cause**: This status code is returned when an unexpected server error occurred while processing the request.
