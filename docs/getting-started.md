@@ -4,7 +4,7 @@
 The Employee Management API enables developers to retrieve, search, create, update and delete employee records. This guide walks you through authenticating and making your first API request using Postman or cURL.
 
 ## Before you begin
-Make sure you have the following:    
+Make sure you have the following:     
 
 - An API client, such as Postman or cURL.  
 - Access to the API base URL.  
@@ -54,7 +54,7 @@ Ensure that both are installed and cURL is available.
     -H "Accept: application/json"
     ``` 
 5. Modify the command as follows:
-    -  Replace the illustrative base URL with the base URL of your API environment. 
+    - Replace the illustrative base URL with the base URL of your API environment. 
     - Replace `1058` with the ID of an existing employee.
     - Replace `<token>` with your valid access token.
 6. Run the command in the terminal.
@@ -105,13 +105,8 @@ The following table describes common errors you may encounter when making your f
 |`500 Internal Server Error`|An unexpected server-side error occurred.|Retry the request after a short interval. If the error persists, contact technical support.|
 
 ## Next steps
-After successfully making your first API request,
-explore the following resources to learn more about
-the API and integrate it into your application:
+After successfully making your first API request, explore the following resources to learn more about the API and integrate it into your application:
 
-- [API Reference](api-reference.md): Explore the
-  available endpoints, parameters, request bodies,
-  responses, and error codes.
+- [API Reference](api-reference.md): Explore the available endpoints, parameters, request bodies, responses, and error codes.
 
-- [OpenAPI Specification](openapi.yml): Explore
-  the machine-readable API contract.
+- [OpenAPI Specification](openapi.yml): Explore the machine-readable API contract.

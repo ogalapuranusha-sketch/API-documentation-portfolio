@@ -7,7 +7,7 @@ This guide explains how to authenticate requests to the Employee Management API 
 The Employee Management API uses HTTP bearer authentication. All API requests must include a valid bearer token in the `Authorization` header.
 
 ## Before You Begin
-Make sure you have the following:
+Make sure you have the following:  
 
 - An API client, such as Postman or cURL.
 - Network access to the API environment. 
@@ -42,6 +42,7 @@ Replace `<token>` with your valid bearer token.
 If authentication succeeds, the employee exists, and the request satisfies all other validation requirements, the API returns `200 OK` with the requested employee details in JSON format.
 
 ### Using Postman
+
 1. Create a new HTTP request in Postman.
 2. Select the `GET` method.
 3. Enter the request URL: `https://api.example.com/api/v2/employees/1058`. Replace `1058`  with a valid employee ID.
